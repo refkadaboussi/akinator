@@ -1,0 +1,21 @@
+10101011 Lion
+10101100 Chat
+10001110 Cheval
+10001011 Elephant
+11100010 Dauphin
+11000010 Baleine
+10010000 Chauve-souris
+10001000 Souris
+00110000 Aigle
+00010000 Perroquet
+00000011 Autruche
+00000100 Poule
+01100010 Requin
+01000100 Poisson rouge
+01101011 Crocodile
+00100000 Serpent
+01101000 Grenouille
+00001000 Tortue
+10101010 Ours
+10101000 Loup
+10001100 Lapin
