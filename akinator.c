@@ -9,11 +9,11 @@
 typedef struct Noeud
 {
     char question[100];
-    struct Noeud *gauche; /* reponse 0 */
-    struct Noeud *droite; /* reponse 1 */
+    struct Noeud *gauche;
+    struct Noeud *droite; 
 } Noeud;
 
-/* ---------- File (FIFO) des reponses ---------- */
+
 typedef struct Element
 {
     char val;
@@ -28,7 +28,7 @@ typedef struct
 char questions[MAXQ][100];
 int nbQ = 0;
 
-/* Ajouter une reponse a la fin de la file */
+
 void enfiler(File *f, char v)
 {
     Element *e = malloc(sizeof(Element));
@@ -43,7 +43,7 @@ void enfiler(File *f, char v)
     f->queue = e;
 }
 
-/* Retirer la premiere reponse de la file ('\0' si vide) */
+
 char defiler(File *f)
 {
     Element *e = f->tete;
@@ -58,7 +58,7 @@ char defiler(File *f)
     return v;
 }
 
-/* Lire toutes les questions depuis questions.txt */
+
 int lireQuestions(void)
 {
     FILE *f = fopen("questions.txt", "r");
@@ -70,22 +70,22 @@ int lireQuestions(void)
     return nbQ > 0;
 }
 
-/* Construire l'arbre : chaque niveau recoit la question correspondante */
+
 Noeud *creerArbre(int niveau)
 {
     Noeud *n;
     if (niveau == nbQ)
-        return NULL; /* fin de l'arbre */
+        return NULL;
     n = malloc(sizeof(Noeud));
     if (n == NULL)
         exit(1);
-    strcpy(n->question, questions[niveau]); /* valeur du noeud */
+    strcpy(n->question, questions[niveau]); 
     n->gauche = creerArbre(niveau + 1);
     n->droite = creerArbre(niveau + 1);
     return n;
 }
 
-/* Descendre dans l'arbre en posant les questions successivement */
+
 int jouer(Noeud *p, File *f)
 {
     char r;
@@ -95,14 +95,14 @@ int jouer(Noeud *p, File *f)
         if (scanf(" %c", &r) != 1)
             return 0;
         if (r != '0' && r != '1')
-            continue; /* saisie invalide : reposer */
+            continue; 
         enfiler(f, r);
         p = (r == '1') ? p->droite : p->gauche;
     }
     return 1;
 }
 
-/* Transformer la file en texte, puis comparer avec mots.txt */
+
 void chercher(File *f)
 {
     char code[MAXQ + 1], ligne[MAXQ + 1], nom[50], c;
@@ -132,7 +132,7 @@ void chercher(File *f)
     fclose(fic);
 }
 
-/* Liberer tous les noeuds de l'arbre */
+
 void liberer(Noeud *n)
 {
     if (n == NULL)
