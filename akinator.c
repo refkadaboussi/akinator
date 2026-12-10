@@ -5,7 +5,7 @@
 #define MAXQ 15 /* nombre maximal de questions (niveaux de l'arbre) */
 
 /* ---------- Arbre binaire ---------- */
-/* Un noeud = une question + fils gauche (non) + fils droit (oui) */
+
 typedef struct Noeud
 {
     char question[100];
