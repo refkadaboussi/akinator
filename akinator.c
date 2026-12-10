@@ -4,7 +4,7 @@
 
 #define MAXQ 15 /* nombre maximal de questions (niveaux de l'arbre) */
 
-/* ---------- Arbre binaire ---------- */
+
 
 typedef struct Noeud
 {
